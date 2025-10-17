@@ -1,0 +1,158 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Botón hamburguesa */
+.hamburger {
+   position: fixed; /* Fijar el botón en la página */
+    top: 20px; /* Ajusta la posición vertical */
+    left: 20px; /* Ajusta la posición horizontal */
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #fff; /* Icono visible en fondo oscuro */
+    cursor: pointer;
+    z-index: 1100; /* Superior al sidebar */
+}
+
+/* Sidebar se despliega  */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* Oculto por defecto */
+  width: 250px;
+  height: 100%;
+  background-color: #333;
+  color: white;
+  padding-top: 2rem;
+  transition: left 0.3s ease-in-out;
+  z-index: 1000; /* Por debajo del botón */
+}
+
+/* .sidebar.active {
+  transform: translateX(0);
+} */
+
+.sidebar ul {
+  list-style: none;
+  padding: 20px;
+}
+
+.sidebar li {
+  margin: 15px 0;
+
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+}
+
+.sidebar li.active:hover {
+  background-color: #00ff00;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background: #f4f4f4;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  color: #333;
+}
+
+.hero-text span {
+  color: #00aa00;
+}
+.sidebar.show {
+  left: 0; /* Mostrar menú al agregar la clase 'show' */
+}
+
+/* Opcional: Añadir efecto de opacidad al fondo */
+/* .overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999; /* Por debajo del sidebar, pero encima del contenido 
+} */
+
+.overlay.active {
+  display: block;
+}
+/* Main Section */
+.main-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.main-container,
+.highlight-section,
+.icon-section {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+}
+
+/* Footer */
+.footer-columns {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  background: #333;
+  color: #fff;
+  padding: 20px;
+}
+
+.footer-columns div {
+  flex: 1;
+  margin: 10px;
+  max-width: 300px;
+}
+
+.footer button {
+  background: #00aa00;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.fixed-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
